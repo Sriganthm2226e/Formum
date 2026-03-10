@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+flask
+flask-cors
+xgboost
+joblib
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+google-auth
+requests
+gunicorn

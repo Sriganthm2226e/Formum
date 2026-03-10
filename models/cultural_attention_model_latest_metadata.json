@@ -1,0 +1,51 @@
+{
+    "model_name": "cultural_attention_model",
+    "timestamp": "20260219_114834",
+    "features": [
+        "Social_Volume",
+        "Search_Volume",
+        "Sentiment_Score",
+        "Competitor_Mentions",
+        "Social_Volume_Lag1",
+        "Search_Volume_Lag1",
+        "Sentiment_Lag1"
+    ],
+    "metrics": {
+        "rmse": 138.00199145192212,
+        "mae": 108.92012465753403,
+        "r2_score": 0.9405245639996596,
+        "test_size": 73,
+        "train_size": 291,
+        "feature_importance": [
+            {
+                "Feature": "Search_Volume",
+                "Importance": 0.5861824183939669
+            },
+            {
+                "Feature": "Sentiment_Score",
+                "Importance": 0.2579245648884065
+            },
+            {
+                "Feature": "Search_Volume_Lag1",
+                "Importance": 0.06451258953909517
+            },
+            {
+                "Feature": "Social_Volume",
+                "Importance": 0.039660732401344295
+            },
+            {
+                "Feature": "Social_Volume_Lag1",
+                "Importance": 0.03631959881047936
+            },
+            {
+                "Feature": "Sentiment_Lag1",
+                "Importance": 0.008706115812191342
+            },
+            {
+                "Feature": "Competitor_Mentions",
+                "Importance": 0.006693980154516448
+            }
+        ]
+    },
+    "model_file": "cultural_attention_model_20260219_114834.pkl"
+}

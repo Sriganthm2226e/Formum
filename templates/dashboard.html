@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Intelligence View | Cultural Attention Forecast Engine</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-glow: rgba(139, 92, 246, 0.4);
+            --accent: #00f3ff;
+            --accent-glow: rgba(0, 243, 255, 0.4);
+            --bg-deep: #020410;
+            --bg-indigo: #0a0c2e;
+            --glass: rgba(15, 23, 42, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --neon-violet: #bd00ff;
+            --neon-blue: #00d1ff;
+            --panel-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes grain {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            10% {
+                transform: translate(-5%, -10%)
+            }
+
+            20% {
+                transform: translate(-15%, 5%)
+            }
+
+            30% {
+                transform: translate(7%, -25%)
+            }
+
+            40% {
+                transform: translate(-5%, 25%)
+            }
+
+            50% {
+                transform: translate(-15%, 10%)
+            }
+
+            60% {
+                transform: translate(15%, 0%)
+            }
+
+            70% {
+                transform: translate(0%, 15%)
+            }
+
+            80% {
+                transform: translate(3%, 35%)
+            }
+
+            90% {
+                transform: translate(-10%, 10%)
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(0, 243, 255, 0.1) 0%, transparent 50%);
+        }
+
+        /* Animated Background Particles */
+        .noise {
+            position: fixed;
+            top: -150%;
+            left: -150%;
+            width: 300%;
+            height: 300%;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.03;
+            pointer-events: none;
+            animation: grain 8s steps(10) infinite;
+            z-index: 999;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 350px 1fr 380px;
+            grid-template-rows: auto 1fr auto;
+            gap: 24px;
+            padding: 24px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Card System */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 28px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--panel-shadow);
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Holographic Grid Lines */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* Header */
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px;
+            z-index: 10;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--neon-violet));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 30px var(--primary-glow);
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, var(--primary), var(--neon-violet));
+            border-radius: 16px;
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(8px);
+        }
+
+        .title-area h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-area span {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 800;
+        }
+
+        /* Scenario Simulation Module */
+        .scenario-toggle {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .scenario-btn {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scenario-btn.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .control-group {
+            position: relative;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.3s;
+        }
+
+        .control-group:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .label-row label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .value-badge {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .elasticity-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .elasticity-fill {
+            position: absolute;
+            left: 0;
+            height: 100%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+            transition: width 0.3s;
+        }
+
+        /* Range Input Overhaul */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: #fff;
+            border: 5px solid var(--bg-deep);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+            background: var(--accent);
+            box-shadow: 0 0 25px var(--accent);
+        }
+
+        /* Main Hero Center */
+        .hero-center {
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .forecast-core {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 80%);
+        }
+
+        .projected-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--text-dim);
+            margin-bottom: 5px;
+        }
+
+        .revenue-hero {
+            font-family: 'Outfit', sans-serif;
+            font-size: 7.5rem;
+            font-weight: 800;
+            letter-spacing: -4px;
+            margin: 5px 0;
+            background: linear-gradient(to bottom, #fff 40%, rgba(255, 255, 255, 0.4));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.2));
+            line-height: 1;
+        }
+
+        .micro-annotation {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse-accent {
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse-glow 1.5s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 0 0 var(--accent-glow);
+            }
+
+            100% {
+                transform: scale(2);
+                opacity: 0;
+                box-shadow: 0 0 0 10px transparent;
+            }
+        }
+
+        /* SHAP Panel */
+        .shap-overlay {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            width: 140px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            font-size: 0.8rem;
+        }
+
+        .shap-bar {
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+
+        /* Right Panel Viz */
+        .viz-right {
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .momentum-feed {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .feed-item {
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--primary);
+            margin-bottom: 12px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Bottom Infrastructure */
+        .infra-bottom {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 24px;
+        }
+
+        .stat-card h5 {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .mini-graph {
+            height: 40px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Temporal Data Wave Animation */
+        .wave-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: -2;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .dashboard-container {
+                grid-template-columns: 320px 1fr;
+                height: auto;
+                max-height: none;
+            }
+
+            .viz-right {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .infra-bottom {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .controls-panel,
+            .hero-center,
+            .viz-right,
+            .infra-bottom {
+                grid-column: 1 / -1;
+            }
+
+            .viz-right,
+            .infra-bottom {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .logo-group {
+                justify-content: center;
+            }
+
+            .revenue-hero {
+                font-size: 5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .revenue-hero {
+                font-size: 3.5rem;
+            }
+
+            .dashboard-container {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+
+        /* ── YouTube Panel ── */
+        .yt-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        .yt-badge.live {
+            background: rgba(255, 0, 0, .15);
+            color: #ff4444;
+            border: 1px solid rgba(255, 0, 0, .3);
+        }
+
+        .yt-badge.demo {
+            background: rgba(255, 215, 0, .12);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, .3);
+        }
+
+        .yt-badge.off {
+            background: rgba(148, 163, 184, .1);
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, .2);
+        }
+
+        .yt-stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .yt-stat {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: 14px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .yt-stat .val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .yt-stat .lbl {
+            font-size: .68rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .eng-ring {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid #ff4444;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(255, 68, 68, .3);
+            flex-shrink: 0;
+        }
+
+        .cpm-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .cpm-input {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 10px;
+            color: #fff;
+            padding: 6px 10px;
+            width: 80px;
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        .yt-rev-est {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 68, 68, .4);
+        }
+
+        .connect-form {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .connect-form input {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 10px;
+            color: #fff;
+            padding: 8px 12px;
+            font-size: .85rem;
+            width: 100%;
+        }
+
+        .btn-yt {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: .85rem;
+            transition: all .3s;
+        }
+
+        .btn-yt.primary {
+            background: #ff0000;
+            color: #fff;
+        }
+
+        .btn-yt.primary:hover {
+            background: #cc0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, .4);
+        }
+
+        .btn-yt.ghost {
+            background: rgba(255, 255, 255, .06);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        /* ── Wallet Panel ── */
+        .wallet-balance {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 0 25px rgba(255, 215, 0, .4);
+            line-height: 1;
+        }
+
+        .wallet-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .tx-list {
+            max-height: 160px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .tx-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .04);
+            font-size: .82rem;
+        }
+
+        .tx-item .tx-id {
+            color: #94a3b8;
+            font-size: .72rem;
+        }
+
+        .tx-item .tx-amt.pos {
+            color: #10b981;
+        }
+
+        .tx-item .tx-amt.neg {
+            color: #ef4444;
+        }
+
+        .btn-wallet {
+            padding: 9px 18px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: .85rem;
+            transition: all .3s;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-wallet.withdraw {
+            background: linear-gradient(135deg, #ffd700, #f59e0b);
+            color: #000;
+        }
+
+        .btn-wallet.withdraw:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, .4);
+        }
+
+        .btn-wallet.add {
+            background: rgba(16, 185, 129, .15);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, .3);
+        }
+
+        .auto-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: .82rem;
+            color: #94a3b8;
+        }
+
+        .toggle-sw {
+            width: 36px;
+            height: 20px;
+            background: rgba(255, 255, 255, .1);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .toggle-sw.on {
+            background: #10b981;
+        }
+
+        .toggle-sw::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 14px;
+            height: 14px;
+            background: #fff;
+            border-radius: 50%;
+            transition: .3s;
+        }
+
+        .toggle-sw.on::after {
+            left: 19px;
+        }
+
+        /* ── Disclaimer ── */
+        .disclaimer {
+            grid-column: 1/-1;
+            text-align: center;
+            font-size: .75rem;
+            color: #475569;
+            padding: 12px;
+            border-top: 1px solid rgba(255, 255, 255, .04);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="wave-container" id="waves"></div>
+
+    <div class="dashboard-container">
+        <!-- HEADER -->
+        <header>
+            <div class="logo-group">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="title-area">
+                    <span>Forecast Engine v4.0</span>
+                    <h1>Advanced Intelligence View</h1>
+                </div>
+            </div>
+
+            <div class="scenario-toggle">
+                <button class="scenario-btn active">REAL-TIME</button>
+                <button class="scenario-btn">BULLISH</button>
+                <button class="scenario-btn">BEARISH</button>
+                <button class="scenario-btn">VOLATILE</button>
+            </div>
+
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <div style="text-align: right; border-right: 1px solid var(--glass-border); padding-right: 20px;">
+                    <div style="font-size: 0.8rem; color: var(--text-dim); letter-spacing: 2px">MODEL STATUS</div>
+                    <div style="font-size: 1rem; font-weight: 800; color: #10b981"><i class="fas fa-check-circle"></i>
+                        OPTIMIZED</div>
+                </div>
+                <div class="user-nav">
+                    <div style="text-align: right">
+                        <div style="font-size: 0.85rem; color: var(--text-dim)">AUTH: {{ session['username'] }}</div>
+                        <div style="font-size: 1rem; font-weight: 700; color: var(--primary)">S. M. TERMINAL</div>
+                    </div>
+                    <a href="/logout"
+                        style="color: var(--text-dim); font-size: 1.2rem; margin-left: 10px; transition: color 0.3s;"
+                        onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--text-dim)'">
+                        <i class="fas fa-power-off"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- LEFT: INTELLIGENCE CONTROLS -->
+        <aside class="controls-panel">
+            <div class="card">
+                <div class="grid-overlay"></div>
+                <h3
+                    style="font-size: 1.1rem; letter-spacing: 2px; color: #fff; margin-bottom: 25px; text-transform: uppercase">
+                    Variable Matrix</h3>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label>Social Volume</label>
+                        <span id="v-social_volume" class="value-badge">0</span>
+                    </div>
+                    <input type="range" id="social_volume" min="0" max="1000000" value="0" step="1">
+                    <div class="elasticity-bar">
+                        <div class="elasticity-fill" style="width: 0%"></div>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim); margin-top: 6px;">
+                        <span>Scale: 0 - 1M</span>
+                        <span>Weight: 30%</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label>Search Volume</label>
+                        <span id="v-search_volume" class="value-badge">0</span>
+                    </div>
+                    <input type="range" id="search_volume" min="0" max="1000000" value="0" step="1">
+                    <div class="elasticity-bar">
+                        <div class="elasticity-fill" style="width: 0%; background: var(--accent)"></div>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim); margin-top: 6px;">
+                        <span>Scale: 0 - 1M</span>
+                        <span>Weight: 35%</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label>Sentiment Score</label>
+                        <span id="v-sentiment_score" class="value-badge">0</span>
+                    </div>
+                    <input type="range" id="sentiment_score" min="0" max="1000000" value="0" step="1">
+                    <div class="elasticity-bar">
+                        <div class="elasticity-fill" style="width: 0%; background: #10b981"></div>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim); margin-top: 6px;">
+                        <span>Scale: 0 - 1M</span>
+                        <span>Weight: 20%</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label>Comp Pressure</label>
+                        <span id="v-competitive_pressure" class="value-badge">0</span>
+                    </div>
+                    <input type="range" id="competitive_pressure" min="0" max="1000000" value="0" step="1">
+                    <div class="elasticity-bar">
+                        <div class="elasticity-fill" style="width: 0%; background: #ef4444"></div>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim); margin-top: 6px;">
+                        <span>Scale: 0 - 1M</span>
+                        <span>Weight: 15%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="flex: 1; padding: 20px;">
+                <h3
+                    style="font-size: 0.95rem; letter-spacing: 2px; color: var(--text-dim); margin-bottom: 20px; text-transform: uppercase">
+                    Model Drift Monitor</h3>
+                <div style="height: 140px; position: relative;">
+                    <canvas id="driftChart"></canvas>
+                </div>
+                <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: rgba(0,0,0,0.2); padding: 8px; border-radius: 10px; text-align: center">
+                        <div style="font-size: 0.75rem; color: var(--text-dim)">MAPE</div>
+                        <div style="font-size: 1.1rem; font-weight: 800; color: var(--primary)">4.2%</div>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 8px; border-radius: 10px; text-align: center">
+                        <div style="font-size: 0.75rem; color: var(--text-dim)">BIAS</div>
+                        <div style="font-size: 1.1rem; font-weight: 800; color: var(--accent)">+1.2%</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER: HERO FORECAST -->
+        <main class="hero-center">
+            <div class="card forecast-core">
+                <div class="grid-overlay" style="opacity: 0.2"></div>
+
+                <div class="shap-overlay">
+                    <div style="margin-bottom: 8px; font-weight: 700; color: #fff">Explainable AI <i
+                            class="fas fa-info-circle"></i></div>
+                    <div style="display: flex; justify-content: space-between"><span>SOCIAL</span><span
+                            style="color:var(--primary)">+0.42</span></div>
+                    <div class="shap-bar" style="width: 80%; background: var(--primary)"></div>
+                    <div style="display: flex; justify-content: space-between"><span>COMP</span><span
+                            style="color:#ef4444">-0.11</span></div>
+                    <div class="shap-bar" style="width: 25%; background: #ef4444"></div>
+                    <div style="font-size: 0.7rem; color: var(--text-dim); text-align: center; margin-top: 4px"><i
+                            class="fas fa-brain"></i> Recursive SHAP Analysis</div>
+                </div>
+
+                <div class="projected-label">Projected Revenue [Next 24h]</div>
+                <div id="revenue-val" class="revenue-hero">$0.00</div>
+
+                <div id="metrics-visibility-wrapper"
+                    style="display: flex; gap: 30px; align-items: center; z-index: 10; opacity: 0; transition: opacity 0.5s;">
+                    <div id="confidence-section" style="text-align: left">
+                        <div style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase;">Confidence
+                            Interval</div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: #fff;">98.67% <span
+                                style="font-size: 0.85rem; color: #10b981; vertical-align: middle;">[NOMINAL]</span>
+                        </div>
+                    </div>
+                    <div id="score-ring"
+                        style="width: 70px; height: 70px; background: rgba(0,243,255,0.05); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--accent); position: relative;">
+                        <span id="score-val" style="font-size: 1.4rem; font-weight: 800; color: var(--accent)">--</span>
+                        <span style="font-size: 0.6rem; color: var(--text-dim)">SCORE</span>
+                        <div
+                            style="position: absolute; inset: -4px; border: 1px solid var(--accent); border-radius: 50%; opacity: 0.2;">
+                        </div>
+                    </div>
+                    <div id="growth-section" style="text-align: right">
+                        <div style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase;">Growth Delta
+                        </div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: #10b981;">▲ 14.2% <span
+                                style="font-size: 0.85rem; color: var(--text-dim); font-weight: 400;">v/s 24h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="micro-annotation">
+                    <div class="pulse-accent"></div>
+                    Model Architecture: Random Forest Ensemble [n=100] | Continuous Learning Pipeline Active
+                </div>
+            </div>
+
+            <div class="card" style="padding: 20px 30px; height: 160px;">
+                <h3
+                    style="font-size: 1rem; letter-spacing: 3px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase">
+                    Temporal Revenue Wavefront</h3>
+                <div style="height: 80px;">
+                    <canvas id="waveChart"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <!-- RIGHT: ATTRIBUTION & FEED -->
+        <aside class="viz-right">
+            <!-- YouTube Live Activity Feed (NEW: Java Backend Powered) -->
+            <div class="card" id="yt-activity-panel">
+                <div class="grid-overlay"></div>
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;z-index:2;position:relative;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:38px;height:38px;background:#ff0000;
+                     border-radius:10px;display:flex;align-items:center;justify-content:center;
+                     font-size:18px;color:#fff;"><i class="fab fa-youtube"></i></div>
+                        <div>
+                            <div style="font-size:.7rem;color:#94a3b8;letter-spacing:2px;text-transform:uppercase;">
+                                YouTube Live Feed</div>
+                            <div id="yt-backend-status-text" style="font-size:.85rem;font-weight:600;color:#ff4444;">
+                                ACTIVE</div>
+                        </div>
+                    </div>
+                    <div class="yt-badge live" id="yt-java-status">JAVA ENGINE</div>
+                </div>
+
+                <div id="yt-event-feed"
+                    style="max-height: 250px; overflow-y: auto; padding-right: 5px; z-index:2; position:relative;">
+                    <div style="color:#475569;font-size:.82rem;text-align:center;padding:40px;">
+                        <i class="fas fa-spinner fa-spin"
+                            style="display:block;margin-bottom:10px;font-size:1.5rem;"></i>
+                        Connecting to Java Backend...
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top:15px; padding-top:15px; border-top:1px solid rgba(255,255,255,0.05); z-index:2; position:relative;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase;">Java Generated
+                            Revenue</span>
+                        <span id="yt-java-revenue"
+                            style="font-size:1.1rem; font-weight:800; color:#10b981;">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="height: 320px;">
+                <h3
+                    style="font-size: 1rem; letter-spacing: 2px; color: #fff; margin-bottom: 20px; text-transform: uppercase">
+                    Market Attribution</h3>
+                <div style="height: 200px; position: relative;">
+                    <canvas id="attributionChart"></canvas>
+                    <div
+                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center">
+                        <div id="pie-center-value" style="font-size: 2rem; font-weight: 800; color: #fff">0%</div>
+                        <div id="pie-center-label"
+                            style="font-size: 0.75rem; color: var(--text-dim); letter-spacing: 1px">SIGNAL</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card momentum-feed">
+                <h3
+                    style="font-size: 1rem; letter-spacing: 2px; color: #fff; margin-bottom: 20px; text-transform: uppercase">
+                    Intelligence Feed</h3>
+                <div id="insights-container">
+                    <!-- Feed items -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- BOTTOM: PREDICTIVE INFRA -->
+        <section class="infra-bottom">
+            <div class="card stat-card">
+                <h5>Risk Assessment</h5>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div id="risk-level" style="font-size: 1.8rem; font-weight: 800; color: #10b981;">LOW</div>
+                    <div
+                        style="flex: 1; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden">
+                        <div id="risk-bar" style="width: 12%; height: 100%; background: #10b981"></div>
+                    </div>
+                </div>
+                <p id="risk-desc" style="font-size: 0.8rem; color: var(--text-dim); margin-top: 10px">Volatility index
+                    at 0.14. No
+                    anomalies detected in current search vector.</p>
+            </div>
+
+            <div class="card stat-card">
+                <h5>Growth Runway</h5>
+                <div class="mini-graph"><canvas id="runwayChart"></canvas></div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px;">
+                    <div id="growth-runway-val" style="font-size: 1.4rem; font-weight: 800; color: #fff">+8 Days</div>
+                    <div id="growth-runway-status" style="font-size: 0.8rem; color: #10b981">PATH CLEAR</div>
+                </div>
+            </div>
+
+            <div class="card stat-card">
+                <h5>Campaign Tuning</h5>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div id="campaign-action" style="font-size: 0.8rem; color: var(--text-dim)">OPTIMIZE SOCIAL</div>
+                    <div id="campaign-roi" style="font-size: 0.8rem; color: #10b981; text-align: right">ROI +18%</div>
+                </div>
+                <div class="elasticity-bar" style="margin-top: 8px;">
+                    <div id="campaign-bar" class="elasticity-fill" style="width: 85%; background: var(--accent)"></div>
+                </div>
+                <p id="campaign-desc" style="font-size: 0.8rem; color: var(--text-dim); margin-top: 6px">Allocating 40%
+                    more search budget
+                    yields max marginal return.</p>
+            </div>
+
+            <div class="card stat-card" style="border-color: var(--primary);">
+                <h5>Model Health</h5>
+                <div style="display: flex; justify-content: space-between;">
+                    <div style="text-align: center">
+                        <div style="font-size: 0.7rem; color: var(--text-dim)">ACCURACY</div>
+                        <div id="model-accuracy" style="font-size: 1.1rem; font-weight: 800; color: #fff">99.1%</div>
+                    </div>
+                    <div style="text-align: center">
+                        <div style="font-size: 0.7rem; color: var(--text-dim)">LATENCY</div>
+                        <div id="model-latency" style="font-size: 1.1rem; font-weight: 800; color: #fff">12ms</div>
+                    </div>
+                    <div style="text-align: center">
+                        <div style="font-size: 0.7rem; color: var(--text-dim)">DRIFT</div>
+                        <div id="model-drift" style="font-size: 1.1rem; font-weight: 800; color: #ef4444">0.02</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             YOUTUBE PERFORMANCE PANEL
+        ════════════════════════════════════════════════════════════════ -->
+        <section style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+            <!-- YouTube Performance Card -->
+            <div class="card" id="yt-panel">
+                <div class="grid-overlay"></div>
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;z-index:2;position:relative;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:38px;height:38px;background:linear-gradient(135deg,#ff0000,#cc0000);
+                     border-radius:10px;display:flex;align-items:center;justify-content:center;
+                     box-shadow:0 0 20px rgba(255,0,0,.4);font-size:18px;">▶</div>
+                        <div>
+                            <div style="font-size:.7rem;color:#94a3b8;letter-spacing:2px;text-transform:uppercase;">
+                                YouTube Channel</div>
+                            <div id="yt-channel-name" style="font-size:1rem;font-weight:700;color:#fff;">
+                                @sriganthlegend438</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span id="yt-status-badge" class="yt-badge off">● DISCONNECTED</span>
+                        <button class="btn-yt ghost" id="yt-toggle-form-btn" onclick="toggleYtForm()">Connect</button>
+                    </div>
+                </div>
+
+                <!-- Sync Controls (Now Backend Authenticated) -->
+                <div class="connect-form" id="yt-connect-form">
+                    <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 15px;">
+                        The Forum Engine uses secure OAuth 2.0 to fetch live metrics from your YouTube channel. Ensure
+                        your credentials are active.
+                    </p>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn-yt primary" onclick="connectYouTube()">🔄 Sync Channel Data</button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid (Expanded) -->
+                <div class="yt-stat-grid" id="yt-stats-grid"
+                    style="z-index:2;position:relative; grid-template-columns: repeat(3, 1fr);">
+                    <div class="yt-stat">
+                        <div class="val" id="yt-subs">--</div>
+                        <div class="lbl">Subscribers</div>
+                    </div>
+                    <div class="yt-stat">
+                        <div class="val" id="yt-views-total">--</div>
+                        <div class="lbl">Total Views</div>
+                    </div>
+                    <div class="yt-stat">
+                        <div class="val" id="yt-videos-count">--</div>
+                        <div class="lbl">Total Videos</div>
+                    </div>
+                    <div class="yt-stat">
+                        <div class="val" id="yt-views-24h">--</div>
+                        <div class="lbl">Views 24h</div>
+                    </div>
+                    <div class="yt-stat">
+                        <div class="val" id="yt-watch-time">--</div>
+                        <div class="lbl">Watch Hours</div>
+                    </div>
+                    <div class="yt-stat">
+                        <div class="val" id="yt-likes">--</div>
+                        <div class="lbl">Likes 24h</div>
+                    </div>
+                </div>
+
+                <!-- Engagement Score + Revenue -->
+                <div style="display:flex;align-items:center;gap:18px;margin-top:14px;z-index:2;position:relative;">
+                    <div class="eng-ring">
+                        <span id="yt-eng-score" style="font-size:1.3rem;font-weight:800;color:#ff4444;">--</span>
+                        <span style="font-size:.6rem;color:#94a3b8;">SCORE</span>
+                    </div>
+                    <div style="flex:1;">
+                        <div style="font-size:.75rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Est.
+                            Revenue (24h)</div>
+                        <div id="yt-rev-est" class="yt-rev-est">$--</div>
+                        <div class="cpm-row">
+                            <span style="font-size:.78rem;color:#94a3b8;">CPM $</span>
+                            <input class="cpm-input" id="yt-cpm" type="number" value="4.00" min="0.5" max="50"
+                                step="0.5" onchange="refreshYtMetrics()">
+                            <span style="font-size:.72rem;color:#475569;">per 1K views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://www.youtube.com/@sriganthlegend438" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.78rem;
+                      color:#ff4444;text-decoration:none;z-index:2;position:relative;">
+                    <span>▶</span> Open Channel: youtube.com/@sriganthlegend438
+                </a>
+            </div>
+
+            <!-- Revenue Wallet Card -->
+            <div class="card" id="wallet-panel">
+                <div class="grid-overlay"></div>
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;z-index:2;position:relative;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:38px;height:38px;background:linear-gradient(135deg,#ffd700,#f59e0b);
+                     border-radius:10px;display:flex;align-items:center;justify-content:center;
+                     font-size:18px;color:#000;">💰</div>
+                        <div>
+                            <div style="font-size:.7rem;color:#94a3b8;letter-spacing:2px;text-transform:uppercase;">
+                                Revenue Wallet</div>
+                            <div style="font-size:.85rem;font-weight:600;color:#ffd700;">Sriganth Legend</div>
+                        </div>
+                    </div>
+                    <div style="font-size:.72rem;color:#475569;text-align:right;">
+                        <div>API KEY</div>
+                        <div style="color:#94a3b8;font-family:monospace;">WALLET-DEMO-KEY-2024</div>
+                    </div>
+                </div>
+
+                <!-- Balance -->
+                <div style="z-index:2;position:relative;">
+                    <div
+                        style="font-size:.75rem;color:#94a3b8;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px;">
+                        Total Balance</div>
+                    <div id="wallet-balance" class="wallet-balance">$0.00</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+                        <div
+                            style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:10px;">
+                            <div style="font-size:.7rem;color:#94a3b8;">Daily Earnings</div>
+                            <div id="wallet-daily" style="font-size:1.1rem;font-weight:800;color:#10b981;">$0.00</div>
+                        </div>
+                        <div
+                            style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:10px;">
+                            <div style="font-size:.7rem;color:#94a3b8;">Pending Payouts</div>
+                            <div id="wallet-pending" style="font-size:1.1rem;font-weight:800;color:#f59e0b;">$0.00</div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <button class="btn-wallet withdraw" onclick="doWithdraw()">⬇ Withdraw All</button>
+                    <button class="btn-wallet add" onclick="addYtRevenueToWallet()">+ Add YouTube Revenue to
+                        Wallet</button>
+
+                    <!-- Auto-withdraw toggle -->
+                    <div class="auto-toggle">
+                        <div class="toggle-sw" id="auto-toggle" onclick="toggleAutoWithdraw()"></div>
+                        <span>Auto-withdraw above $<span id="auto-threshold">500</span></span>
+                    </div>
+
+                    <!-- Transaction List -->
+                    <div style="margin-top:14px;">
+                        <div
+                            style="font-size:.75rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">
+                            Recent Transactions</div>
+                        <div class="tx-list" id="tx-list">
+                            <div style="color:#475569;font-size:.82rem;text-align:center;padding:20px;">No transactions
+                                yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disclaimer Footer -->
+        <div class="disclaimer">
+            ⚠️ All revenue values are estimates and for demonstration purposes only. Not financial advice.
+            &nbsp;|&nbsp; YouTube metrics powered by Java Events Engine.
+            &nbsp;|&nbsp; Revenue increases triggered by real-time YouTube activity simulation.
+            &nbsp;|&nbsp; Channel: <a href="https://www.youtube.com/@sriganthlegend" target="_blank"
+                style="color:#ff4444;">@sriganthlegend</a>
+        </div>
+
+    </div>
+
+    <script>
+        // BACKGROUND PARTICLES
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.5,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    speedY: (Math.random() - 0.5) * 0.4,
+                    hue: 250 + Math.random() * 50
+                });
+            }
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.speedX; p.y += p.speedY;
+                if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+                ctx.fillStyle = `hsla(${p.hue}, 70%, 70%, 0.3)`;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        initCanvas(); animate(); window.onresize = initCanvas;
+
+        // CHARTS SETUP
+        let driftChart, waveChart, attributionChart, runwayChart;
+        function initCharts() {
+            const chartConfig = (id, type, labels, data, color) => ({
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        borderColor: color,
+                        backgroundColor: color + '22',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { x: { display: false }, y: { display: false } }
+                }
+            });
+
+            driftChart = new Chart(document.getElementById('driftChart'), chartConfig('driftChart', 'line', ['', '', '', '', ''], [88, 89, 87, 88, 91], '#bd00ff'));
+            waveChart = new Chart(document.getElementById('waveChart'), chartConfig('waveChart', 'line', ['', '', '', '', '', '', ''], [60, 80, 75, 95, 85, 110, 105], '#00f3ff'));
+            runwayChart = new Chart(document.getElementById('runwayChart'), chartConfig('runwayChart', 'line', ['', '', ''], [40, 60, 85], '#10b981'));
+
+            attributionChart = new Chart(document.getElementById('attributionChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Social', 'Search', 'Sentiment', 'Comp'],
+                    datasets: [{
+                        data: [30, 35, 20, 15],
+                        backgroundColor: ['#8b5cf6', '#00f3ff', '#10b981', '#ef4444'],
+                        borderWidth: 0,
+                        borderRadius: 5,
+                        spacing: 5
+                    }]
+                },
+                options: {
+                    cutout: '85%', responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#94a3b8',
+                                font: { size: 10 },
+                                padding: 15
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        initCharts();
+
+        // CORE LOGIC
+        let debounceTimer;
+        const inputs = ['social_volume', 'search_volume', 'sentiment_score', 'competitive_pressure'];
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                let val = parseInt(e.target.value);
+                document.getElementById('v-' + id).innerText = val.toLocaleString();
+
+                // Update elasticity fill
+                const fill = e.target.parentElement.querySelector('.elasticity-fill');
+                if (fill) fill.style.width = (val / 1000000 * 100) + '%';
+
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(performPrediction, 50); // Faster real-time feel
+            });
+        });
+
+        async function performPrediction() {
+            const formData = {
+                social_volume: parseInt(document.getElementById('social_volume').value),
+                search_volume: parseInt(document.getElementById('search_volume').value),
+                sentiment_score: parseInt(document.getElementById('sentiment_score').value),
+                competitive_pressure: parseInt(document.getElementById('competitive_pressure').value)
+            };
+
+            const totalInputs = formData.social_volume + formData.search_volume + formData.sentiment_score + formData.competitive_pressure;
+            const visibilityWrapper = document.getElementById('metrics-visibility-wrapper');
+            const waveCard = document.getElementById('waveChart').parentElement.parentElement;
+
+            if (totalInputs === 0) {
+                visibilityWrapper.style.opacity = '0';
+                waveCard.style.opacity = '0';
+                document.getElementById('revenue-val').innerText = '$0.00';
+                document.getElementById('score-val').innerText = '0';
+                document.getElementById('pie-center-value').innerText = '0%';
+                document.getElementById('pie-center-label').innerText = 'SIGNAL';
+                attributionChart.data.datasets[0].data = [0, 0, 0, 0];
+                attributionChart.update();
+                document.getElementById('insights-container').innerHTML = '<div class="feed-item" style="border-color: var(--text-dim)"><div style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 4px;">SYSTEM IDLE</div><div style="font-size: 0.9rem; color: var(--text-dim)">Awaiting signal input to begin forecasting...</div></div>';
+
+                // Reset Infrastructure Cards
+                document.getElementById('risk-level').innerText = "LOW";
+                document.getElementById('risk-level').style.color = "#10b981";
+                document.getElementById('risk-bar').style.width = "12%";
+                document.getElementById('risk-bar').style.background = "#10b981";
+                document.getElementById('risk-desc').innerText = "Volatility index nominal. No anomalies detected in current search vector.";
+
+                document.getElementById('growth-runway-val').innerText = "+0 Days";
+                document.getElementById('growth-runway-status').innerText = "RESTRICTED";
+                document.getElementById('growth-runway-status').style.color = "#f59e0b";
+
+                document.getElementById('campaign-action').innerText = "READY";
+                document.getElementById('campaign-roi').innerText = "ROI --";
+                document.getElementById('campaign-bar').style.width = "0%";
+                document.getElementById('campaign-desc').innerText = "Awaiting sufficient signal density for campaign optimization.";
+
+                document.getElementById('model-accuracy').innerText = "99.1%";
+                document.getElementById('model-latency').innerText = "12ms";
+                document.getElementById('model-drift').innerText = "0.02";
+
+                return;
+            } else {
+                visibilityWrapper.style.opacity = '1';
+                waveCard.style.opacity = '1';
+            }
+
+            try {
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                const data = await response.json();
+
+                const combinedTotal = parseFloat(data.predicted_revenue) + javaRevenueTotal;
+                animateValue("revenue-val", combinedTotal);
+                document.getElementById('score-val').innerText = Math.round(data.cultural_attention_score);
+
+                // Compute per-variable percentage (each 0-100% of its 1M max)
+                const socialPct = (formData.social_volume / 1000000) * 100;
+                const searchPct = (formData.search_volume / 1000000) * 100;
+                const sentimentPct = (formData.sentiment_score / 1000000) * 100;
+                const compPct = (formData.competitive_pressure / 1000000) * 100;
+
+                // Total signal strength: sum of all individual %s (0-400%)
+                const totalSignalPct = socialPct + searchPct + sentimentPct + compPct;
+
+                // Update Attribution Pie Chart with raw per-variable percentages
+                const chartData = [socialPct, searchPct, sentimentPct, compPct];
+                attributionChart.data.datasets[0].data = chartData;
+                attributionChart.update();
+
+                // Update pie center with total signal strength
+                document.getElementById('pie-center-value').innerText = Math.round(totalSignalPct) + '%';
+
+                // Show dominant signal source
+                const labels = ['SOCIAL', 'SEARCH', 'SENTIMENT', 'COMP'];
+                const maxVal = Math.max(...chartData);
+                const maxIdx = chartData.indexOf(maxVal);
+                document.getElementById('pie-center-label').innerText = maxVal > 0 ? labels[maxIdx] : 'SIGNAL';
+
+                // --- DYNAMIC INFRASTRUCTURE UPDATES (Using API Data) ---
+
+                // 1. RISK ASSESSMENT
+                if (data.risk_assessment) {
+                    const riskEl = document.getElementById('risk-level');
+                    const riskBar = document.getElementById('risk-bar');
+                    const riskDesc = document.getElementById('risk-desc');
+
+                    riskEl.innerText = data.risk_assessment.level;
+                    riskEl.style.color = data.risk_assessment.color;
+                    riskBar.style.width = data.risk_assessment.score + "%";
+                    riskBar.style.background = data.risk_assessment.color;
+                    riskDesc.innerText = data.risk_assessment.desc;
+                }
+
+                // 2. GROWTH RUNWAY
+                if (data.growth_runway) {
+                    document.getElementById('growth-runway-val').innerText = "+" + data.growth_runway.days + " Days";
+                    const runwayStatus = document.getElementById('growth-runway-status');
+                    runwayStatus.innerText = data.growth_runway.status;
+                    runwayStatus.style.color = data.growth_runway.color;
+
+                    // Update runway chart data point
+                    runwayChart.data.datasets[0].data = [40, 60, data.growth_runway.days > 365 ? 100 : (data.growth_runway.days / 365) * 100];
+                    runwayChart.update();
+                }
+
+                // 3. CAMPAIGN TUNING
+                if (data.campaign_tuning) {
+                    document.getElementById('campaign-action').innerText = data.campaign_tuning.action;
+                    document.getElementById('campaign-roi').innerText = data.campaign_tuning.roi;
+                    document.getElementById('campaign-bar').style.width = (parseInt(data.campaign_tuning.roi.match(/\d+/)) * 2) + "%";
+                    document.getElementById('campaign-desc').innerText = data.campaign_tuning.desc;
+                }
+
+                // 4. MODEL HEALTH
+                if (data.model_health) {
+                    document.getElementById('model-accuracy').innerText = data.model_health.accuracy;
+                    document.getElementById('model-latency').innerText = data.model_health.latency;
+                    document.getElementById('model-drift').innerText = data.model_health.drift;
+                }
+
+                // Update Feed
+                const feed = document.getElementById('insights-container');
+                feed.innerHTML = data.insights.map(i => `
+                    <div class="feed-item">
+                        <div style="font-size: 0.75rem; color: var(--accent); margin-bottom: 4px; letter-spacing: 1px">MOMENTUM SIGNAL</div>
+                        <div style="font-size: 0.9rem; line-height: 1.5">${i.replace(/\*\*(.*?)\*\*/g, '<b style="color:var(--accent)">$1</b>')}</div>
+                    </div>
+                `).join('');
+
+                // Update Wave Chart dynamically
+                let b = data.predicted_revenue / 100000;
+                waveChart.data.datasets[0].data = [b * 0.8, b * 1.2, b * 0.9, b * 1.4, b * 1.1, b * 1.6, b * 1.5];
+                waveChart.update();
+
+            } catch (err) { console.error(err); }
+        }
+
+        function animateValue(id, value) {
+            const obj = document.getElementById(id);
+            const start = parseFloat(obj.innerText.replace(/[^0-9.]/g, '')) || 0;
+            const duration = 800;
+            let startT = null;
+            const s = (t) => {
+                if (!startT) startT = t;
+                const p = Math.min((t - startT) / duration, 1);
+                const cur = p * (value - start) + start;
+                obj.innerText = '$' + cur.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                if (p < 1) requestAnimationFrame(s);
+            };
+            requestAnimationFrame(s);
+        }
+
+        performPrediction();
+
+        // ═══════════════════════════════════════════════════════════════
+        // YOUTUBE INTEGRATION
+        // ═══════════════════════════════════════════════════════════════
+        let ytConnected = false;
+        let ytDemoMode = true;
+        let ytRefreshTimer = null;
+
+        function fmt(n) {
+            if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+            if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+            return n.toLocaleString();
+        }
+
+        function toggleYtForm() {
+            const f = document.getElementById('yt-connect-form');
+            f.style.display = f.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        async function connectYouTube() {
+            try {
+                const r = await fetch('/api/youtube/connect', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+
+                const d = await r.json();
+
+                if (r.ok && d.status === 'connected') {
+                    ytConnected = true;
+                    document.getElementById('yt-channel-name').textContent = d.channel_name;
+                    updateYtBadge();
+                    document.getElementById('yt-connect-form').style.display = 'none';
+                    refreshYtMetrics();
+                    if (ytRefreshTimer) clearInterval(ytRefreshTimer);
+                    ytRefreshTimer = setInterval(refreshYtMetrics, 300000); // 5 mins
+                } else {
+                    // SHOW THE ACTUAL ERROR MESSAGE FROM BACKEND
+                    alert('YouTube Connection Failed: ' + (d.message || 'Unknown Error'));
+                }
+            } catch (e) {
+                console.error("Fetch Error:", e);
+                alert('Network Error: Could not reach the backend server.');
+            }
+        }
+
+        async function disconnectYouTube() {
+            // Simplistic toggle - we don't fully disconnect OAuth here as it's file based
+            ytConnected = false;
+            if (ytRefreshTimer) clearInterval(ytRefreshTimer);
+            updateYtBadge();
+            ['yt-subs', 'yt-views-total', 'yt-videos-count', 'yt-views-24h', 'yt-watch-time', 'yt-likes']
+                .forEach(id => document.getElementById(id).textContent = '--');
+            document.getElementById('yt-eng-score').textContent = '--';
+            document.getElementById('yt-rev-est').textContent = '$--';
+            document.getElementById('yt-connect-form').style.display = 'none';
+        }
+
+        function updateYtBadge() {
+            const b = document.getElementById('yt-status-badge');
+            if (!ytConnected) { b.className = 'yt-badge off'; b.textContent = '● DISCONNECTED'; return; }
+            b.className = 'yt-badge live'; b.textContent = '● LIVE SYNC';
+        }
+
+        async function refreshYtMetrics() {
+            if (!ytConnected) return;
+            const cpm = parseFloat(document.getElementById('yt-cpm').value) || 4.0;
+            try {
+                const r = await fetch('/api/youtube/metrics?cpm=' + cpm);
+                const d = await r.json();
+                if (!d.connected || !d.metrics) {
+                    document.getElementById('yt-channel-name').textContent = 'Data Unavailable';
+                    return;
+                }
+                const m = d.metrics;
+                document.getElementById('yt-subs').textContent = fmt(m.subscribers);
+                document.getElementById('yt-views-total').textContent = fmt(m.total_views);
+                document.getElementById('yt-videos-count').textContent = fmt(m.videos_count);
+                document.getElementById('yt-views-24h').textContent = fmt(m.views_24h);
+                document.getElementById('yt-watch-time').textContent = fmt(m.watch_time_hours) + 'h';
+                document.getElementById('yt-likes').textContent = fmt(m.likes_24h);
+
+                document.getElementById('yt-eng-score').textContent = d.engagement_score;
+                animateWalletVal('yt-rev-est', d.estimated_revenue, '$');
+            } catch (e) { console.error(e); }
+        }
+
+        // Check connection on page load
+        window.addEventListener('load', () => {
+            refreshYtMetrics().then(() => {
+                // If it worked, we set connected true
+                const subs = document.getElementById('yt-subs').textContent;
+                if (subs !== '--') {
+                    ytConnected = true;
+                    updateYtBadge();
+                    if (ytRefreshTimer) clearInterval(ytRefreshTimer);
+                    ytRefreshTimer = setInterval(refreshYtMetrics, 300000);
+                }
+            });
+            loadWallet();
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // WALLET INTEGRATION
+        // ═══════════════════════════════════════════════════════════════
+        let autoWithdrawEnabled = false;
+
+        function animateWalletVal(id, value, prefix = '$') {
+            const el = document.getElementById(id);
+            const start = parseFloat(el.textContent.replace(/[^0-9.]/g, '')) || 0;
+            const dur = 600; let t0 = null;
+            const step = t => {
+                if (!t0) t0 = t;
+                const p = Math.min((t - t0) / dur, 1);
+                el.textContent = prefix + (start + p * (value - start)).toFixed(2);
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+
+        async function loadWallet() {
+            try {
+                const r = await fetch('/api/wallet/status');
+                const d = await r.json();
+                animateWalletVal('wallet-balance', d.balance);
+                animateWalletVal('wallet-daily', d.daily_earnings);
+                animateWalletVal('wallet-pending', d.pending_payouts);
+                autoWithdrawEnabled = d.auto_withdraw_enabled;
+                document.getElementById('auto-threshold').textContent = d.auto_withdraw_threshold;
+                const tog = document.getElementById('auto-toggle');
+                tog.className = 'toggle-sw' + (autoWithdrawEnabled ? ' on' : '');
+                renderTxList(d.transactions);
+            } catch (e) { console.error(e); }
+        }
+
+        function renderTxList(txs) {
+            const el = document.getElementById('tx-list');
+            if (!txs || txs.length === 0) {
+                el.innerHTML = '<div style="color:#475569;font-size:.82rem;text-align:center;padding:20px;">No transactions yet</div>';
+                return;
+            }
+            el.innerHTML = txs.map(tx => {
+                const pos = tx.amount >= 0;
+                const ts = new Date(tx.timestamp).toLocaleTimeString();
+                return `<div class="tx-item">
+                    <div>
+                        <div style="color:#fff;font-weight:600;">${tx.source}</div>
+                        <div class="tx-id">${tx.id} · ${ts}</div>
+                    </div>
+                    <div class="tx-amt ${pos ? 'pos' : 'neg'}">${pos ? '+' : ''}$${Math.abs(tx.amount).toFixed(2)}</div>
+                </div>`;
+            }).join('');
+        }
+
+        async function doWithdraw() {
+            try {
+                const r = await fetch('/api/wallet/withdraw', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ wallet_address: 'sriganthlegend438-wallet' })
+                });
+                const d = await r.json();
+                if (d.error) { alert(d.error); return; }
+                animateWalletVal('wallet-balance', d.balance);
+                loadWallet();
+            } catch (e) { console.error(e); }
+        }
+
+        async function addYtRevenueToWallet() {
+            const revText = document.getElementById('yt-rev-est').textContent;
+            const amount = parseFloat(revText.replace(/[^0-9.]/g, ''));
+            if (!amount || amount <= 0) { alert('Connect YouTube first to get a revenue estimate.'); return; }
+            try {
+                const r = await fetch('/api/wallet/add-revenue', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount: amount, source: 'YouTube (@sriganthlegend438)' })
+                });
+                const d = await r.json();
+                animateWalletVal('wallet-balance', d.balance);
+                animateWalletVal('wallet-daily', d.daily_earnings);
+                loadWallet();
+            } catch (e) { console.error(e); }
+        }
+
+        async function toggleAutoWithdraw() {
+            autoWithdrawEnabled = !autoWithdrawEnabled;
+            const tog = document.getElementById('auto-toggle');
+            tog.className = 'toggle-sw' + (autoWithdrawEnabled ? ' on' : '');
+            await fetch('/api/wallet/settings', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ auto_withdraw_enabled: autoWithdrawEnabled })
+            });
+        }
+
+        // Also add YouTube revenue to wallet after each prediction
+        const _origPerformPrediction = performPrediction;
+        // Hook: after prediction, add campaign revenue to wallet silently
+        async function performPredictionWithWallet() {
+            await _origPerformPrediction();
+            // We'll let the user manually add via button — no auto-add on prediction
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // JAVA BACKEND POLLING (NEW)
+        // ═══════════════════════════════════════════════════════════════
+        let javaRevenueTotal = 0;
+        let lastEventTimestamp = 0;
+
+        async function pollJavaBackend() {
+            try {
+                const r = await fetch('/api/java/events');
+                if (!r.ok) throw new Error('Backend Offline');
+                const events = await r.json();
+
+                const feed = document.getElementById('yt-event-feed');
+                if (events.length === 0) {
+                    feed.innerHTML = '<div style="color:#475569;font-size:.82rem;text-align:center;padding:40px;">Waiting for YouTube events...</div>';
+                    return;
+                }
+
+                // Update Feed
+                feed.innerHTML = events.map(e => {
+                    const icon = e.type === 'SUBSCRIBER' ? 'user-plus' : (e.type === 'LIKE' ? 'thumbs-up' : (e.type === 'VIDEO' ? 'video' : 'eye'));
+                    const color = e.type === 'SUBSCRIBER' ? '#10b981' : (e.type === 'LIKE' ? '#primary' : (e.type === 'VIDEO' ? '#bd00ff' : '#00f3ff'));
+                    const time = new Date(e.timestamp).toLocaleTimeString();
+                    return `
+                        <div class="feed-item" style="border-left-color: ${color}; margin-bottom: 8px; padding: 10px;">
+                            <div style="display:flex; justify-content:space-between; align-items:start;">
+                                <div>
+                                    <div style="font-size:0.7rem; color:var(--text-dim); margin-bottom:2px;">${time}</div>
+                                    <div style="font-size:0.85rem; font-weight:700;"><i class="fas fa-${icon}"></i> ${e.type} EVENT</div>
+                                </div>
+                                <div style="color:#10b981; font-weight:800; font-size:0.85rem;">+$${e.rev.toFixed(2)}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Update Total YouTube Revenue
+                if (events.length > 0) {
+                    const latestTotal = events[0].total;
+                    if (latestTotal > javaRevenueTotal) {
+                        javaRevenueTotal = latestTotal;
+                        animateWalletVal('yt-java-revenue', javaRevenueTotal);
+                        performPrediction(); // Refresh main forecast to include new revenue
+                    }
+                }
+
+                document.getElementById('yt-backend-status-text').textContent = 'ACTIVE';
+                document.getElementById('yt-backend-status-text').style.color = '#10b981';
+                document.getElementById('yt-java-status').className = 'yt-badge live';
+                document.getElementById('yt-java-status').textContent = 'JAVA ENGINE';
+
+            } catch (e) {
+                document.getElementById('yt-backend-status-text').textContent = 'INACTIVE';
+                document.getElementById('yt-backend-status-text').style.color = '#ef4444';
+                document.getElementById('yt-java-status').className = 'yt-badge off';
+                document.getElementById('yt-java-status').textContent = 'OFFLINE';
+                document.getElementById('yt-event-feed').innerHTML = '<div style="color:#ef4444;font-size:.82rem;text-align:center;padding:40px;">Java Backend Offline.<br><small>Run backend-java/run.ps1</small></div>';
+            }
+        }
+
+        setInterval(pollJavaBackend, 3000);
+        pollJavaBackend();
+
+    </script>
+</body>
+
+</html>

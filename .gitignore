@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Models & Data
+data/*.csv
+data/*.png
+# We keep the latest model for deployment
+models/*
+!models/cultural_attention_model_latest.pkl
+!models/cultural_attention_model_latest_metadata.json
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.eslintcache
+
+# Project Sensitive
+token.pickle
+credentials.json
+youtube_cache.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
